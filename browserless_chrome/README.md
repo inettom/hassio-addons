@@ -30,22 +30,27 @@ Read [the security and privacy review](SECURITY_REVIEW.md) for what was checked 
 
 ## Installation from this fork
 
-The restricted variant is currently on the review branch.
-To install it now, add the full repository URL including its branch selector:
+The restricted variant is available on this fork's default branch, `master`.
+This fork is for personal experimentation only. Other users should use
+[Alexbelgium's upstream repository](https://github.com/alexbelgium/hassio-addons).
+
+For this experimental installation, use:
 
 ```text
-https://github.com/inettom/hassio-addons#harden/browserless-minimal-permissions
+https://github.com/inettom/hassio-addons
 ```
 
-Adding just the plain repository URL currently selects the unchanged default branch.
-If you already added that entry, remove the repository entry and add the branch URL above.
-Do not uninstall any existing add-ons to change a repository entry.
-Once the PR is merged, the plain URL can be used for new installations.
-Changing repository selectors may create a different add-on identifier, so treat that as a separate installation.
+If you already added the plain repository URL, select Check for updates in the Add-on Store and refresh the page.
+The add-on should appear as Browserless Chromium (restricted), version 2.68.0.1.
+
+If you installed from the previous review-branch URL, that is a separate repository selector.
+It can remain in place for now. Switching selectors may create a different add-on identifier,
+so back up your settings and treat the default-branch version as a separate installation.
+Do not uninstall existing add-ons merely to refresh a repository entry.
 
 1. Open Settings → Add-ons → Add-on Store. Newer Home Assistant versions call this Settings → Apps → Install app.
 2. Open the three-dot menu → Repositories.
-3. Add `https://github.com/inettom/hassio-addons#harden/browserless-minimal-permissions`.
+3. Add `https://github.com/inettom/hassio-addons`.
 4. Refresh the store.
 5. Find Browserless Chromium (restricted) under the inettom repository.
 6. Install it. Home Assistant builds the thin wrapper locally and pulls the upstream base from GitHub Container Registry.
@@ -56,9 +61,9 @@ This fork has a different repository identifier from Alexbelgium's.
 An installation from the original repository is a separate add-on and does not migrate automatically.
 Other add-ons inherited by this repository have not been hardened or audited by this change.
 
-## Local installation while the change is under review
+## Alternative local installation
 
-1. Download the `harden/browserless-minimal-permissions` branch using GitHub's Code → Download ZIP.
+1. Download the `master` branch using GitHub's Code → Download ZIP.
 2. Copy only its `browserless_chrome` directory to `/addons/browserless_chrome_restricted` on Home Assistant.
    Use your existing Samba/SSH file access. This is the `addons` share, not the Home Assistant configuration directory.
 3. In the Add-on Store, use the three-dot menu → Check for updates.
