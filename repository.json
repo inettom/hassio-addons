@@ -1,6 +1,5 @@
 {
-  "name": "HA Add-ons by alexbelgium",
-  "udev": true,
-  "url": "https://github.com/alexbelgium/hassio-addons",
-  "maintainer": "alexbelgium"
+  "name": "inettom add-ons (fork of alexbelgium)",
+  "url": "https://github.com/inettom/hassio-addons",
+  "maintainer": "inettom"
 }

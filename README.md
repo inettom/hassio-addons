@@ -1,4 +1,11 @@
-# Home assistant add-on: alexbelgium
+# inettom Home Assistant add-on fork
+
+This public fork retains Alexbelgium's upstream repository history.
+The custom change here is [Browserless Chromium (restricted)](browserless_chrome/README.md).
+Read its [security review and validation limits](browserless_chrome/SECURITY_REVIEW.md) before installation.
+Other inherited add-ons have not been audited by this change.
+
+The original upstream documentation and credits follow.
 
 <!-- markdownlint-disable MD033 -->
 
@@ -48,9 +55,12 @@ home to the next level.
 
 ## Installation
 
-[![Add repository on my Home Assistant][repository-badge]][repository-url]
+This fork's repository URL is `https://github.com/inettom/hassio-addons`.
 
-If you want to do add the repository manually, please follow the procedure highlighted in the [Home Assistant website](https://home-assistant.io/hassio/installing_third_party_addons). Use the following URL to add this repository: https://github.com/alexbelgium/hassio-addons
+For the restricted Browserless variant, follow [its installation guide](browserless_chrome/README.md).
+The guide covers both the default-branch installation and a local preview while the change is under review.
+Install the entry named Browserless Chromium (restricted), not the unchanged upstream package.
+No credentials are included in this repository.
 
 ## Statistics
 
@@ -221,12 +231,9 @@ If you want to do add the repository manually, please follow the procedure highl
 ![amd64][amd64-badge]
 ![ingress][ingress-badge]
 
-&#10003;  [Browserless Chromium](browserless_chrome/) : Chromium as a service container
+[Browserless Chromium (restricted)](browserless_chrome/) : Token-protected internal browser service.
+See its installation guide and validation status before use.
 
-&emsp;&emsp;![Version](https://img.shields.io/badge/dynamic/yaml?label=Version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Falexbelgium%2Fhassio-addons%2Fmaster%2Fbrowserless_chrome%2Fconfig.yaml)
-![Update](https://img.shields.io/badge/dynamic/json?label=Updated&query=%24.last_update&url=https%3A%2F%2Fraw.githubusercontent.com%2Falexbelgium%2Fhassio-addons%2Fmaster%2Fbrowserless_chrome%2Fupdater.json)
-![aarch64][aarch64-badge]
-![amd64][amd64-badge]
 
 &#10003; ![image](https://api.iconify.design/mdi/book-multiple.svg) [Calibre](calibre/) : e-book manager
 
@@ -1299,4 +1306,4 @@ You have several options to get them answered:
 [full_access-badge]: https://img.shields.io/badge/Requires-full_access-orange.svg
 [forum]: https://community.home-assistant.io/t/alexbelgium-repo-60-addons
 [repository-badge]: https://img.shields.io/badge/Add%20repository%20to%20my-Home%20Assistant-41BDF5?logo=home-assistant&style=for-the-badge
-[repository-url]: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Falexbelgium%2Fhassio-addons
+[repository-url]: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Finettom%2Fhassio-addons

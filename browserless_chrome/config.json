@@ -1,0 +1,55 @@
+{
+  "name": "Browserless Chromium (restricted)",
+  "version": "2.68.0.1",
+  "slug": "browserless_chrome",
+  "description": "Token-protected, non-root Browserless for internal monitoring",
+  "url": "https://github.com/inettom/hassio-addons/tree/master/browserless_chrome",
+  "arch": [
+    "aarch64",
+    "amd64"
+  ],
+  "startup": "application",
+  "boot": "manual",
+  "init": false,
+  "legacy": true,
+  "apparmor": true,
+  "host_network": false,
+  "host_pid": false,
+  "host_dbus": false,
+  "host_ipc": false,
+  "host_uts": false,
+  "hassio_api": false,
+  "homeassistant_api": false,
+  "auth_api": false,
+  "docker_api": false,
+  "full_access": false,
+  "udev": false,
+  "usb": false,
+  "uart": false,
+  "gpio": false,
+  "video": false,
+  "audio": false,
+  "kernel_modules": false,
+  "devices": [],
+  "privileged": [],
+  "map": [],
+  "ports": {
+    "3000/tcp": null
+  },
+  "ports_description": {
+    "3000/tcp": "Optional LAN API. Leave disabled when Kuma is another add-on."
+  },
+  "options": {
+    "TOKEN": "",
+    "TIMEOUT": 60000,
+    "CONCURRENT": 1,
+    "QUEUED": 2
+  },
+  "schema": {
+    "TOKEN": "password",
+    "TIMEOUT": "int(1000,300000)",
+    "CONCURRENT": "int(1,2)",
+    "QUEUED": "int(0,5)"
+  },
+  "stage": "experimental"
+}

@@ -1,4 +1,13 @@
- 
+## 2.68.0.1 (2026-12-26)
+
+- Restrict Browserless to a non-root, token-protected internal service.
+- Remove hardware mappings, shared folders, administrative API access and broad custom AppArmor profile.
+- Require Chromium's sandbox and retain Home Assistant Protection mode.
+- Build from this fork using Browserless Chromium v2.68.0, with no downloaded wrapper scripts.
+- Remove external documentation assets, arbitrary environment variables and custom startup hooks.
+- Add source/privacy findings, revised installation instructions and automated checks.
+- Mark this variant experimental pending Docker and Home Assistant runtime validation.
+
 ## 2.68.0 (2026-12-26)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
  
