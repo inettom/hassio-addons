@@ -2,9 +2,17 @@
 # A disposable, offline smoke test. Never use your real Browserless token here.
 set -eu
 cd "$(dirname "$0")/.."
-docker build --build-arg BUILD_ARCH=amd64 -t browserless-ha-restricted-test .
+case "$(uname -m)" in
+    x86_64) build_arch=amd64 ;;
+    aarch64|arm64) build_arch=aarch64 ;;
+    *) echo 'Unsupported smoke-test architecture' >&2; exit 1 ;;
+esac
+docker build --build-arg BUILD_ARCH="$build_arch" -t browserless-ha-restricted-test .
 test_token="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+# Match Supervisor 2026.12.4 DockerInterface.security_opt, not generic Docker defaults.
+# Production host policy is unchanged. AppArmor stays docker-default.
 container="$(docker run -d --network none --memory 1g --pids-limit 512 \
+    --security-opt seccomp=unconfined \
     -e TOKEN="$test_token" browserless-ha-restricted-test)"
 cleanup() {
     result=$?

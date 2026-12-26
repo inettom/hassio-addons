@@ -18,7 +18,11 @@ concurrency:
 jobs:
   policy-and-smoke:
     if: github.repository == 'inettom/hassio-addons'
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
       - name: Check out this revision
