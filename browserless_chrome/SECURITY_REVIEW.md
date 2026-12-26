@@ -82,42 +82,46 @@ A digest fixes the image bytes; it does not establish that the image is free of 
   Browser launches must be tested without disabling protections.
 - Keeping Bitwarden/Vaultwarden in another VM remains stronger isolation than this add-on.
 
-## Validation status
+## Sandbox diagnosis and validation
 
-Runtime result: blocked. The amd64 image starts its API, correctly denies missing/incorrect tokens,
-then returns HTTP 500 when a browser is requested. The container log identifies the cause:
-`No usable sandbox!` from Chromium under the stock Ubuntu 24.04 GitHub Docker runner.
-No extra privileges or sandbox bypass have been added to make the test pass.
-This does not establish whether the same failure occurs on the user's Home Assistant host.
+The original generic Docker test failed with Chromium's "No usable sandbox!".
+That harness used Docker's default seccomp profile, which blocks namespace syscalls Chromium needs.
+It did not match Home Assistant's baseline.
 
-The runtime logs also showed that an empty DEBUG value did not suppress upstream logging.
+Home Assistant Supervisor 2026.12.4, matching the connected installation, returns
+`["seccomp=unconfined"]` in DockerInterface.security_opt.
+The corrected harness mirrors that existing policy and keeps Docker's default AppArmor profile enforced.
+The add-on does not modify host configuration or request additional privileges.
+
+Source: [Supervisor 2026.12.4 runtime policy](https://github.com/home-assistant/supervisor/blob/2026.12.4/supervisor/docker/interface.py#L203).
+
+Passed on native AMD64 and ARM64 GitHub runners:
+- Local launcher tests and permission policy checks.
+- Docker build from the pinned base digest.
+- API rejects missing and wrong tokens; static local documentation remains available.
+- Real CDP and Playwright browser sessions, page content and screenshots.
+- Renderer `Seccomp: 2`, `NoNewPrivs: 1` and zero effective capabilities,
+  while the outer test container has `Seccomp: 0`.
+- File-URL blocking, a second container start and refusal to start without a token.
+
+Evidence: [two-architecture smoke test](https://github.com/inettom/hassio-addons/actions/runs/51925677996).
+
+The final harness also checks AppArmor enforcement and logs for the disposable token and unwanted debug output.
+See the latest PR check for the final revision's result.
+
+The upstream DEBUG empty-string fallback had enabled logs.
 The launcher now uses the explicit non-empty deny pattern `-*`.
-The unit test checks that inherited DEBUG values cannot override it.
-The final deny-pattern behaviour still needs a container log check.
-
-Evidence: [runtime test](https://github.com/inettom/hassio-addons/actions/runs/51924798555).
-
-The amd64 Docker image built successfully in GitHub Actions.
-The first smoke test exposed an incorrect expectation that static documentation required authentication.
-Upstream explicitly exempts static files. The test now checks API authentication and verifies the local static page separately.
-
-Passed locally:
-
-- Node tests reject invalid tokens and unbounded/malformed options.
-- Node tests verify inherited tokens, webhook URLs, proxy settings and Node injection variables are dropped.
-- Node tests verify security settings cannot be overridden through forwarded options.
-- Policy checks verify empty device/capability/folder lists, disabled administrative APIs,
-  no default LAN port and no third-party wrapper image or helper download commands.
-- JavaScript syntax and shell syntax checks.
 
 Not performed:
-
-- A successful Chromium launch under the final image and Home Assistant policy (the generic runner launch failed).
-- Home Assistant Supervisor install and aarch64 runtime.
-- Chromium sandbox operation under Home Assistant's actual AppArmor and seccomp policies.
+- Installation into the user's actual Home Assistant Supervisor.
 - Connection from the user's installed Uptime Kuma version.
-- Network capture or a whole-dependency audit.
-- Independent Codex CLI review, since that CLI is unavailable in this environment.
+- Network capture or a whole-dependency/binary audit.
+- Independent Codex CLI review, since that CLI is unavailable locally.
 
-A disposable offline Docker smoke test is included. It must pass, followed by a real
-Home Assistant/Kuma connection test, before treating this version as suitable for routine use.
+The connected Home Assistant reports OS 18.4, Supervisor 2026.12.4 and aarch64.
+That informed native ARM64 testing; it is not evidence that the add-on was installed there.
+No Home Assistant changes were made.
+
+The default Home Assistant API-server process has no outer Docker seccomp filter under Supervisor's policy.
+Chromium's renderer sandbox supplies its own filter; these are different security layers.
+Keep this distinction when assessing isolation beside a password manager.

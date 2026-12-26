@@ -48,6 +48,17 @@ until docker exec "$container" node -e \
     sleep 1
 done
 docker exec "$container" node ha-smoke.mjs
+# Authentication attempts and browser requests must not expose the test token or debug traces.
+logs="$(docker logs "$container" 2>&1)"
+if printf '%s' "$logs" | grep -Fq "$test_token"; then
+    echo 'Token appeared in container logs.' >&2
+    exit 1
+fi
+if printf '%s' "$logs" | grep -Eq 'browserless[.]io:.*:(trace|debug)'; then
+    echo 'Unexpected debug logging.' >&2
+    exit 1
+fi
+echo 'PASS: token absent from logs and debug namespaces suppressed'
 # Also prove an unconfigured container exits instead of exposing an unauthenticated API.
 if docker run --rm --network none browserless-ha-restricted-test; then
     echo 'An empty token unexpectedly started Browserless.' >&2

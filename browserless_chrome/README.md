@@ -3,11 +3,11 @@
 A restricted Home Assistant add-on for headless browser monitoring with Uptime Kuma.
 This fork changes the packaging of Browserless Chromium 2.68.0.
 
-Status: experimental and blocked for routine installation.
-The image builds and the policy/launcher checks pass, but Chromium fails with
-"No usable sandbox!" on the stock Ubuntu 24.04 GitHub Docker runner.
-Home Assistant OS has not been tested. This branch is a review candidate, not an installation recommendation.
-Do not treat a running HTTP endpoint as proof that Chromium can launch.
+Status: experimental, with native AMD64 and ARM64 container smoke tests passing.
+Chromium's renderer sandbox is enabled and checked at runtime.
+The earlier "No usable sandbox!" failure came from testing under generic Docker seccomp defaults,
+rather than Home Assistant Supervisor's existing runtime policy.
+Your actual Home Assistant installation and Kuma connection still need an installation test.
 
 Repository: https://github.com/inettom/hassio-addons
 
@@ -30,12 +30,22 @@ Read [the security and privacy review](SECURITY_REVIEW.md) for what was checked 
 
 ## Installation from this fork
 
-These steps apply once the restricted change is on the default branch.
-While it is under review, use the local installation below with the review branch's files.
+The restricted variant is currently on the review branch.
+To install it now, add the full repository URL including its branch selector:
+
+```text
+https://github.com/inettom/hassio-addons#harden/browserless-minimal-permissions
+```
+
+Adding just the plain repository URL currently selects the unchanged default branch.
+If you already added that entry, remove the repository entry and add the branch URL above.
+Do not uninstall any existing add-ons to change a repository entry.
+Once the PR is merged, the plain URL can be used for new installations.
+Changing repository selectors may create a different add-on identifier, so treat that as a separate installation.
 
 1. Open Settings → Add-ons → Add-on Store. Newer Home Assistant versions call this Settings → Apps → Install app.
 2. Open the three-dot menu → Repositories.
-3. Add `https://github.com/inettom/hassio-addons`.
+3. Add `https://github.com/inettom/hassio-addons#harden/browserless-minimal-permissions`.
 4. Refresh the store.
 5. Find Browserless Chromium (restricted) under the inettom repository.
 6. Install it. Home Assistant builds the thin wrapper locally and pulls the upstream base from GitHub Container Registry.
@@ -121,16 +131,25 @@ An HTTP(S) monitor is sufficient if you only need service availability.
 
 ## Sandbox compatibility
 
-The GitHub runtime test currently fails here: Chromium cannot obtain a usable sandbox under the runner's default host policy.
-That result does not prove the same failure on every Home Assistant host, but it blocks recommending this build for routine use.
+Home Assistant Supervisor 2026.12.4 already starts add-ons with Docker seccomp disabled
+(`seccomp=unconfined`). This fork does not change that host policy.
+The test harness now matches it and keeps Docker's default AppArmor profile enforced.
 
-The default Home Assistant AppArmor profile, Docker seccomp policy and host kernel must allow Chromium's sandbox.
-Some hosts restrict unprivileged user namespaces, so the server may start while browser launches fail.
+That allows Chromium to create its own renderer sandbox without SYS_ADMIN.
+The smoke test checks the renderer's Seccomp filter, NoNewPrivs and zero effective capabilities,
+with the outer container's Seccomp filter absent.
+The test also launches real CDP and Playwright sessions, captures screenshots and restarts the container.
 
-If Kuma reports a sandbox, namespace or AppArmor error, stop this add-on.
-Do not disable Protection mode, AppArmor or the Chromium sandbox and do not add SYS_ADMIN.
-Use a separate VM for Browserless if a narrow, verified host-compatible policy is unavailable.
-No custom host policy is supplied or claimed to have been tested here.
+The add-on itself still requests no extra capabilities, devices, shared folders or host namespaces.
+Protection mode and AppArmor remain enabled. Do not change host-wide sysctls or disable Chromium's sandbox.
+
+Generic Docker users should follow upstream Playwright's custom seccomp guidance.
+Do not copy the Home Assistant test flag into an unrelated production deployment.
+
+Your host kernel and Supervisor policy must still allow Chromium's sandbox.
+If the real Home Assistant test reports a sandbox, namespace or AppArmor error,
+stop the add-on and inspect that host's error. Do not use a sandbox-disabling fallback.
+
 
 ## Privacy and outbound traffic
 
@@ -166,8 +185,11 @@ sh browserless_chrome/tests/smoke.sh
 The smoke test uses a disposable token, no published ports and `--network none`.
 It tests authentication, a real browser launch, screenshots, the Kuma Playwright endpoint,
 file URL blocking, a second start and refusal to start without a token.
-It runs in GitHub Actions. See the latest PR check for its result. Docker is unavailable in the local development environment.
-Even a passing generic Docker smoke test does not verify Home Assistant's AppArmor/seccomp policy or aarch64.
+It runs on native AMD64 and ARM64 GitHub runners using Supervisor's existing Docker policy.
+Both architectures passed real browser launches, renderer sandbox checks and restart.
+The test additionally requires AppArmor enforcement and checks logs for the disposable token and unwanted debug output.
+See the latest PR check for the final revision's result.
+This is not a full Home Assistant Supervisor install test. Docker is unavailable in the local development environment.
 
 Updates are manual in this fork. Review the upstream source and base image before changing versions.
 The base is pinned to an immutable registry digest as well as a release tag.

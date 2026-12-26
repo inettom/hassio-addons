@@ -6,7 +6,9 @@
 - Build from this fork using Browserless Chromium v2.68.0, with no downloaded wrapper scripts.
 - Remove external documentation assets, arbitrary environment variables and custom startup hooks.
 - Add source/privacy findings, revised installation instructions and automated checks.
-- Mark this variant experimental and blocked for rollout after the generic Docker runner reports no usable Chromium sandbox.
+- Match Home Assistant Supervisor's existing runtime policy in the smoke harness; retain Chromium's sandbox and default AppArmor.
+- Verify real browser sessions and renderer sandbox state on native AMD64 and ARM64 runners.
+- Add branch-based installation instructions while retaining experimental status pending a real Supervisor installation.
 
 ## 2.68.0 (2026-12-26)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)

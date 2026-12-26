@@ -9,6 +9,8 @@ assert.notEqual(process.getuid(), 0, 'Image must run as non-root');
 // Renderer Seccomp=2 below must therefore come from Chromium's own sandbox.
 const outerStatus = await readFile('/proc/self/status', 'utf8');
 assert.match(outerStatus, /^Seccomp:\s+0$/m);
+const outerAppArmor = await readFile('/proc/self/attr/current', 'utf8');
+assert.match(outerAppArmor.trim(), /^docker-default \(enforce\)$/);
 async function checkRendererSandbox() {
   const processes = await readdir('/proc');
   const renderers = [];
@@ -28,6 +30,7 @@ async function checkRendererSandbox() {
     }
   }
   assert.ok(renderers.length > 0, 'Must inspect at least one live renderer');
+  console.log('PASS: renderer seccomp sandbox active, no effective capabilities');
 }
 const token = process.env.TOKEN;
 assert.ok(token, 'Supply the disposable test token');
