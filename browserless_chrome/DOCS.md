@@ -41,7 +41,7 @@ https://github.com/inettom/hassio-addons
 ```
 
 If you already added the plain repository URL, select Check for updates in the Add-on Store and refresh the page.
-The add-on should appear as Browserless Chromium (restricted), version 2.68.0.1.
+The add-on should appear as Browserless Chromium (restricted), version 2.68.0.2.
 
 If you installed from the previous review-branch URL, that is a separate repository selector.
 It can remain in place for now. Switching selectors may create a different add-on identifier,
