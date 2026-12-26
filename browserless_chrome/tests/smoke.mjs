@@ -15,7 +15,7 @@ for (const path of ['/json/version', '/metrics']) {
   assert.ok([401, 403].includes(wrong.status), path + ' must reject the wrong token');
 }
 const version = await fetch(base + '/json/version', { headers });
-assert.equal(version.status, 200);
+assert.equal(version.status, 200, await version.text());
 // Upstream intentionally exempts static files from token checking.
 const docs = await fetch(base + '/docs');
 assert.equal(docs.status, 200);

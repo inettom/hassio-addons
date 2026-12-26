@@ -90,8 +90,7 @@ The launcher forwards an allow-list of environment settings to Browserless and d
 ws://ADDON-HOSTNAME:3000/chromium/playwright?token=YOUR_TOKEN
 ```
 
-4. Test the remote browser connection in Kuma.
-5. Select it for a Real Browser monitor.
+Test the remote browser connection in Kuma, then select it for a Real Browser monitor.
 
 Kuma versions differ in the location of remote browser settings.
 Its remote browser feature uses Playwright's protocol, so use `/chromium/playwright`.

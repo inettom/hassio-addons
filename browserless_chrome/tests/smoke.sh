@@ -6,7 +6,12 @@ docker build --build-arg BUILD_ARCH=amd64 -t browserless-ha-restricted-test .
 test_token="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 container="$(docker run -d --network none --memory 1g --pids-limit 512 \
     -e TOKEN="$test_token" browserless-ha-restricted-test)"
-cleanup() { docker rm -f "$container" >/dev/null 2>&1 || true; }
+cleanup() {
+    result=$?
+    if [ "$result" -ne 0 ]; then docker logs "$container" || true; fi
+    docker rm -f "$container" >/dev/null 2>&1 || true
+    exit "$result"
+}
 trap cleanup EXIT
 attempt=0
 until docker exec "$container" node -e \
