@@ -14,7 +14,8 @@ COPY --chown=root:root --chmod=0444 docs.html /usr/src/app/static/docs/index.htm
 COPY --chown=root:root --chmod=0444 tests/smoke.mjs /usr/src/app/ha-smoke.mjs
 
 # Keep upstream's unprivileged user. No GPU, disks, USB or added capabilities.
-# hadolint ignore=DL3066 -- use the upstream account rather than assume its numeric UID
+# Use the upstream account rather than assume its numeric UID.
+# hadolint ignore=DL3066
 USER blessuser
 ENTRYPOINT ["dumb-init", "--"]
 CMD ["node", "/opt/browserless-ha/entrypoint.mjs"]

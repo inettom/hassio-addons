@@ -38,7 +38,7 @@ Source references:
 | Build provenance | Other maintainer's image, latest upstream base, helpers downloaded from master | Build this fork, fixed upstream release and registry digest, no helper downloads |
 | Startup customisation | Custom scripts and arbitrary env_vars | Removed |
 | Documentation resources | Google Fonts stylesheet and jsDelivr Redoc script | Replace with local static HTML and restrictive CSP |
-| Logs | Upstream debug namespace enabled by default | DEBUG empty, do not print the token or configured options |
+| Logs | Upstream debug namespace enabled by default | DEBUG=-* to suppress debug namespaces; do not print the token or configured options |
 | Chromium sandbox | Upstream defaults it off | Required, including upstream's filtering of sandbox-disabling launch flags |
 | Updater | Automatic upstream tracking file | Removed for this fork's manually reviewed version pin |
 
@@ -84,6 +84,19 @@ A digest fixes the image bytes; it does not establish that the image is free of 
 
 ## Validation status
 
+Runtime result: blocked. The amd64 image starts its API, correctly denies missing/incorrect tokens,
+then returns HTTP 500 when a browser is requested. The container log identifies the cause:
+`No usable sandbox!` from Chromium under the stock Ubuntu 24.04 GitHub Docker runner.
+No extra privileges or sandbox bypass have been added to make the test pass.
+This does not establish whether the same failure occurs on the user's Home Assistant host.
+
+The runtime logs also showed that an empty DEBUG value did not suppress upstream logging.
+The launcher now uses the explicit non-empty deny pattern `-*`.
+The unit test checks that inherited DEBUG values cannot override it.
+The final deny-pattern behaviour still needs a container log check.
+
+Evidence: [runtime test](https://github.com/inettom/hassio-addons/actions/runs/51924798555).
+
 The amd64 Docker image built successfully in GitHub Actions.
 The first smoke test exposed an incorrect expectation that static documentation required authentication.
 Upstream explicitly exempts static files. The test now checks API authentication and verifies the local static page separately.
@@ -99,7 +112,7 @@ Passed locally:
 
 Not performed:
 
-- A real Chromium launch under the final image and Home Assistant policy.
+- A successful Chromium launch under the final image and Home Assistant policy (the generic runner launch failed).
 - Home Assistant Supervisor install and aarch64 runtime.
 - Chromium sandbox operation under Home Assistant's actual AppArmor and seccomp policies.
 - Connection from the user's installed Uptime Kuma version.

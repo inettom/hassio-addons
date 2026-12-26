@@ -37,7 +37,7 @@ test('drops inherited secrets, webhooks, shell and Node hooks and forced overrid
   assert.equal(env.CHROME_SANDBOX, 'true');
   assert.equal(env.STRICT_TOKEN_USE, 'true');
   assert.equal(env.ALLOW_FILE_PROTOCOL, 'false');
-  assert.equal(env.DEBUG, '');
+  assert.equal(env.DEBUG, '-*');
   assert.equal(env.CONCURRENT, '1');
   assert.equal(env.TOKEN, TOKEN);
 });

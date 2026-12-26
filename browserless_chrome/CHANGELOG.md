@@ -6,7 +6,7 @@
 - Build from this fork using Browserless Chromium v2.68.0, with no downloaded wrapper scripts.
 - Remove external documentation assets, arbitrary environment variables and custom startup hooks.
 - Add source/privacy findings, revised installation instructions and automated checks.
-- Mark this variant experimental pending Docker and Home Assistant runtime validation.
+- Mark this variant experimental and blocked for rollout after the generic Docker runner reports no usable Chromium sandbox.
 
 ## 2.68.0 (2026-12-26)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)

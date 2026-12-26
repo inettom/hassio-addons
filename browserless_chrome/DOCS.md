@@ -3,8 +3,10 @@
 A restricted Home Assistant add-on for headless browser monitoring with Uptime Kuma.
 This fork changes the packaging of Browserless Chromium 2.68.0.
 
-Status: experimental. The manifest and launcher have local automated checks.
-The Docker image has built successfully in GitHub Actions. Real browser launches and Home Assistant OS sandbox compatibility still need verification.
+Status: experimental and blocked for routine installation.
+The image builds and the policy/launcher checks pass, but Chromium fails with
+"No usable sandbox!" on the stock Ubuntu 24.04 GitHub Docker runner.
+Home Assistant OS has not been tested. This branch is a review candidate, not an installation recommendation.
 Do not treat a running HTTP endpoint as proof that Chromium can launch.
 
 Repository: https://github.com/inettom/hassio-addons
@@ -118,6 +120,9 @@ An HTTP(S) monitor is sufficient if you only need service availability.
 - Existing browser sessions will disconnect during an update.
 
 ## Sandbox compatibility
+
+The GitHub runtime test currently fails here: Chromium cannot obtain a usable sandbox under the runner's default host policy.
+That result does not prove the same failure on every Home Assistant host, but it blocks recommending this build for routine use.
 
 The default Home Assistant AppArmor profile, Docker seccomp policy and host kernel must allow Chromium's sandbox.
 Some hosts restrict unprivileged user namespaces, so the server may start while browser launches fail.

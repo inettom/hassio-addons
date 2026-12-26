@@ -39,7 +39,8 @@ export function browserEnvironment(input) {
     ALLOW_GET: 'false',
     CORS: 'false',
     ENABLE_DEBUGGER: 'false',
-    DEBUG: '',
+    // A non-empty deny pattern avoids debug's empty-string/default namespace fallback.
+    DEBUG: '-*',
     DEBUG_COLORS: 'false',
     // Session profiles/downloads and local aggregate metrics stay in container /tmp.
     // These are not host mappings. They are not claimed to be a RAM-only filesystem.
