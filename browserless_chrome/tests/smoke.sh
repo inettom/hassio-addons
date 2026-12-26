@@ -7,7 +7,34 @@ case "$(uname -m)" in
     aarch64|arm64) build_arch=aarch64 ;;
     *) echo 'Unsupported smoke-test architecture' >&2; exit 1 ;;
 esac
-docker build --build-arg BUILD_ARCH="$build_arch" -t browserless-ha-restricted-test .
+case "${BUILDX_DRIVER:-docker}" in
+    docker) builder=default ;;
+    docker-container)
+        builder=browserless-smoke-builder
+        docker buildx create --name "$builder" --driver docker-container
+        ;;
+    *) echo 'Unsupported build driver' >&2; exit 1 ;;
+esac
+docker buildx build --builder "$builder" --load --build-arg BUILD_ARCH="$build_arch" -t browserless-ha-restricted-test .
+# Validate the actual image as its runtime user before trying the service.
+docker run --rm --network none --entrypoint node browserless-ha-restricted-test -e '
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+assert.notEqual(process.getuid(), 0);
+for (const path of ["/", "/usr", "/usr/local", "/usr/local/bin"]) {
+    fs.accessSync(path, fs.constants.X_OK);
+    const stat = fs.statSync(path);
+    assert.equal(stat.uid, 0, path);
+    assert.equal(stat.mode & 0o022, 0, path);
+}
+const path = "/usr/local/bin/browserless-ha-entrypoint.mjs";
+fs.accessSync(path, fs.constants.R_OK);
+const stat = fs.statSync(path);
+assert.equal(stat.uid, 0);
+assert.equal(stat.mode & 0o777, 0o444);
+assert.ok(fs.readFileSync(path).length > 0);
+console.log("PASS: launcher readable by runtime user; root-owned parents traversable");
+'
 test_token="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 # Match Supervisor 2026.12.4 DockerInterface.security_opt, not generic Docker defaults.
 # Production host policy is unchanged. AppArmor stays docker-default.

@@ -1,6 +1,6 @@
 {
   "name": "Browserless Chromium (restricted)",
-  "version": "2.68.0.1",
+  "version": "2.68.0.2",
   "slug": "browserless_chrome",
   "description": "Token-protected, non-root Browserless for internal monitoring",
   "url": "https://github.com/inettom/hassio-addons/tree/master/browserless_chrome",

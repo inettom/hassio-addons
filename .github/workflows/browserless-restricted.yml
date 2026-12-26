@@ -22,6 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        driver: [docker, docker-container]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
@@ -36,4 +37,6 @@ jobs:
           node --check browserless_chrome/tests/smoke.mjs
           sh -n browserless_chrome/tests/smoke.sh
       - name: Build and exercise browser offline
+        env:
+          BUILDX_DRIVER: ${{ matrix.driver }}
         run: sh browserless_chrome/tests/smoke.sh

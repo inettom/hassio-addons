@@ -1,3 +1,9 @@
+## 2.68.0.2 (2026-12-26)
+
+- Fix startup reporting MODULE_NOT_FOUND for the launcher by installing it into an existing traversable directory.
+- Check launcher ownership, readability and parent-directory traversal in the built image.
+- Exercise both Docker build drivers on native AMD64 and ARM64, retaining the existing runtime protections.
+
 ## 2.68.0.1 (2026-12-26)
 
 - Restrict Browserless to a non-root, token-protected internal service.
