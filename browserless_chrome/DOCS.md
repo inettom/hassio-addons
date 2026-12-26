@@ -4,7 +4,7 @@ A restricted Home Assistant add-on for headless browser monitoring with Uptime K
 This fork changes the packaging of Browserless Chromium 2.68.0.
 
 Status: experimental. The manifest and launcher have local automated checks.
-A Docker build, real browser launch and Home Assistant OS sandbox compatibility still need verification.
+The Docker image has built successfully in GitHub Actions. Real browser launches and Home Assistant OS sandbox compatibility still need verification.
 Do not treat a running HTTP endpoint as proof that Chromium can launch.
 
 Repository: https://github.com/inettom/hassio-addons
@@ -17,11 +17,11 @@ Repository: https://github.com/inettom/hassio-addons
 - Default Docker AppArmor profile and Home Assistant Protection mode remain enabled.
 - Browserless runs as the upstream non-root user, `blessuser`.
 - Chromium's sandbox is required. There is no automatic insecure fallback.
-- A random token is required on every endpoint. Missing or short tokens stop startup.
+- A random token is required on every API endpoint. Static documentation stays public. Missing or short tokens stop startup.
 - The API port is not published to your LAN by default.
 - One active browser session, two queued requests and a 60-second timeout by default.
 - No arbitrary environment variables or custom startup scripts.
-- The image builds from this fork with a version-pinned upstream base.
+- The image builds from this fork with an upstream base pinned by release and digest.
 - The local documentation page has no external assets or scripts.
 
 Read [the security and privacy review](SECURITY_REVIEW.md) for what was checked and what remains unverified.
@@ -162,11 +162,11 @@ sh browserless_chrome/tests/smoke.sh
 The smoke test uses a disposable token, no published ports and `--network none`.
 It tests authentication, a real browser launch, screenshots, the Kuma Playwright endpoint,
 file URL blocking, a second start and refusal to start without a token.
-It has not been run in the current development environment because Docker is unavailable.
+It runs in GitHub Actions. See the latest PR check for its result. Docker is unavailable in the local development environment.
 Even a passing generic Docker smoke test does not verify Home Assistant's AppArmor/seccomp policy or aarch64.
 
 Updates are manual in this fork. Review the upstream source and base image before changing versions.
-The base is pinned to a release tag, not an immutable digest.
+The base is pinned to an immutable registry digest as well as a release tag.
 The published image and its full dependency tree have not been independently audited.
 
 Original Home Assistant packaging: [alexbelgium/hassio-addons](https://github.com/alexbelgium/hassio-addons).

@@ -6,11 +6,6 @@ on:
     paths:
       - "browserless_chrome/**"
       - ".github/workflows/browserless-restricted.yml"
-  push:
-    branches: ["harden/browserless-minimal-permissions"]
-    paths:
-      - "browserless_chrome/**"
-      - ".github/workflows/browserless-restricted.yml"
   workflow_dispatch:
 
 permissions:

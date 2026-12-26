@@ -1,6 +1,6 @@
 # Build locally on Home Assistant. No third-party wrapper image or helper downloads.
-# Version pin, not a digest pin: see SECURITY_REVIEW.md for the remaining trust boundary.
-FROM ghcr.io/browserless/chromium:v2.68.0
+# Exact registry digest resolved by the Docker build in GitHub Actions.
+FROM ghcr.io/browserless/chromium:v2.68.0@sha256:73ac8ef8dad161361ca3c4f1087db845670690b593861e7147f0d9b8ab02ceb4
 
 ARG BUILD_ARCH
 LABEL io.hass.type="addon" \

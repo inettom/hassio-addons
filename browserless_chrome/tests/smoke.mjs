@@ -8,7 +8,7 @@ const token = process.env.TOKEN;
 assert.ok(token, 'Supply the disposable test token');
 const base = 'http://127.0.0.1:3000';
 const headers = { Authorization: 'Bearer ' + token };
-for (const path of ['/json/version', '/docs']) {
+for (const path of ['/json/version', '/metrics']) {
   const denied = await fetch(base + path);
   assert.ok([401, 403].includes(denied.status), path + ' must require authentication');
   const wrong = await fetch(base + path, { headers: { Authorization: 'Bearer wrong-token' } });
@@ -16,7 +16,8 @@ for (const path of ['/json/version', '/docs']) {
 }
 const version = await fetch(base + '/json/version', { headers });
 assert.equal(version.status, 200);
-const docs = await fetch(base + '/docs', { headers });
+// Upstream intentionally exempts static files from token checking.
+const docs = await fetch(base + '/docs');
 assert.equal(docs.status, 200);
 assert.doesNotMatch(await docs.text(), /https?:\/\/|<script|<link|<img/i);
 

@@ -33,9 +33,9 @@ Source references:
 | Broad AppArmor profile | General file and mount permissions, broad device paths | Removed custom profile, use Docker's default AppArmor profile |
 | Shared configuration | Own public config folder mapped read/write | No shared host folder mappings |
 | Container user | Wrapper changes upstream user to root | Explicit upstream blessuser |
-| API authentication | No token in default options | Strong-format token checked before startup, STRICT_TOKEN_USE enabled |
+| API authentication | No token in default options | Strong-format token checked before startup, STRICT_TOKEN_USE enabled for APIs; static docs public |
 | Host port | 3000 published by default | Unpublished by default, internal container endpoint remains available |
-| Build provenance | Other maintainer's image, latest upstream base, helpers downloaded from master | Build this fork, fixed upstream release tag, no helper downloads |
+| Build provenance | Other maintainer's image, latest upstream base, helpers downloaded from master | Build this fork, fixed upstream release and registry digest, no helper downloads |
 | Startup customisation | Custom scripts and arbitrary env_vars | Removed |
 | Documentation resources | Google Fonts stylesheet and jsDelivr Redoc script | Replace with local static HTML and restrictive CSP |
 | Logs | Upstream debug namespace enabled by default | DEBUG empty, do not print the token or configured options |
@@ -64,8 +64,8 @@ you deliberately give to the browser. The wrapper does not implement a domain/IP
 
 No packet capture was performed. Chromium's native networking, every dependency and the
 published image layers were not comprehensively audited.
-The fixed release tag is still mutable at the registry. A digest pin would strengthen supply-chain integrity,
-but no registry digest was available to verify in this environment, so none has been invented.
+The base is pinned to `sha256:73ac8ef8dad161361ca3c4f1087db845670690b593861e7147f0d9b8ab02ceb4`, resolved independently by both initial GitHub Actions Docker builds for v2.68.0.
+A digest fixes the image bytes; it does not establish that the image is free of vulnerabilities.
 
 ## Isolation limits
 
@@ -84,6 +84,10 @@ but no registry digest was available to verify in this environment, so none has 
 
 ## Validation status
 
+The amd64 Docker image built successfully in GitHub Actions.
+The first smoke test exposed an incorrect expectation that static documentation required authentication.
+Upstream explicitly exempts static files. The test now checks API authentication and verifies the local static page separately.
+
 Passed locally:
 
 - Node tests reject invalid tokens and unbounded/malformed options.
@@ -95,7 +99,7 @@ Passed locally:
 
 Not performed:
 
-- Docker build and real Chromium launch.
+- A real Chromium launch under the final image and Home Assistant policy.
 - Home Assistant Supervisor install and aarch64 runtime.
 - Chromium sandbox operation under Home Assistant's actual AppArmor and seccomp policies.
 - Connection from the user's installed Uptime Kuma version.
