@@ -39,6 +39,9 @@ assert not (root / "apparmor.txt").exists()
 dockerfile = (root / "Dockerfile").read_text()
 assert "FROM ghcr.io/browserless/chromium:v2.68.0@sha256:" in dockerfile
 assert re.search(r"^FROM .*@sha256:[a-f0-9]{64}$", dockerfile, re.MULTILINE)
+assert 'COPY --chown=root:root --chmod=0444 entrypoint.mjs /usr/local/bin/browserless-ha-entrypoint.mjs' in dockerfile
+assert 'CMD ["node", "/usr/local/bin/browserless-ha-entrypoint.mjs"]' in dockerfile
+assert f'io.hass.version="{config["version"]}"' in dockerfile
 assert "USER blessuser" in dockerfile
 assert not re.search(
     r"^RUN |latest|USER root|ha_auto|ha_entrypoint|bashio", dockerfile, re.MULTILINE

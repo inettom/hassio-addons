@@ -202,3 +202,7 @@ The published image and its full dependency tree have not been independently aud
 
 Original Home Assistant packaging: [alexbelgium/hassio-addons](https://github.com/alexbelgium/hassio-addons).
 Browser engine and service: [browserless/browserless](https://github.com/browserless/browserless).
+
+### Startup error in 2.68.0.1
+
+If the log reports `Cannot find module '/opt/browserless-ha/entrypoint.mjs'`, refresh the app store repositories and update this app to **2.68.0.2** or later. This rebuilds the image with the launcher in an existing traversable directory. Keep your saved token and Protection mode enabled. You do not need to uninstall the app.
