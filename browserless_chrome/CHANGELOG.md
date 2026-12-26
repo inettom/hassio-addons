@@ -1,84 +1,95 @@
- 
+## 2.68.0.1 (2026-12-26)
+
+- Restrict Browserless to a non-root, token-protected internal service.
+- Remove hardware mappings, shared folders, administrative API access and broad custom AppArmor profile.
+- Require Chromium's sandbox and retain Home Assistant Protection mode.
+- Build from this fork using Browserless Chromium v2.68.0, with no downloaded wrapper scripts.
+- Remove external documentation assets, arbitrary environment variables and custom startup hooks.
+- Add source/privacy findings, revised installation instructions and automated checks.
+- Match Home Assistant Supervisor's existing runtime policy in the smoke harness; retain Chromium's sandbox and default AppArmor.
+- Verify real browser sessions and renderer sandbox state on native AMD64 and ARM64 runners.
+- Add branch-based installation instructions while retaining experimental status pending a real Supervisor installation.
+
 ## 2.68.0 (2026-12-26)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.66.1 (2026-12-19)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.66.0 (2026-12-10)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.65.0 (2026-12-05)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.64.4 (2026-11-28)
 - Healthcheck runs every 30 seconds instead of 5, to reduce idle CPU use (#3304)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.64.2 (2026-11-21)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.63.1 (2026-11-14)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.62.0 (2026-11-11)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.61.0 (2026-11-10)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.60.0 (2026-11-06)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.58.1 (2026-10-31)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.57.3 (2026-10-24)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.57.1 (2026-10-17)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.57.0 (2026-10-03)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.56.7 (2026-09-12)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
 - Migrate legacy add-on configuration map names to current app configuration terminology.
- 
+
 ## 2.56.3 (2026-09-05)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.56.0 (2026-08-22)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.55.4 (2026-08-13)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.55.3 (2026-08-08)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.55.2 (2026-08-01)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.55.0 (2026-07-16)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.54.2 (2026-07-04)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.54.1 (2026-06-23)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.54.0 (2026-06-20)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.52.2 (2026-06-17)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.52.1 (2026-06-13)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
- 
+
 ## 2.52.0 (2026-06-11)
 - Update to latest version from browserless/chrome (changelog : https://github.com/browserless/chrome/releases)
 ## 2.51.0 (2026-06-05)

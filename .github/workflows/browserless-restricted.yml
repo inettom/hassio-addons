@@ -1,0 +1,39 @@
+name: Browserless restricted checks
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "browserless_chrome/**"
+      - ".github/workflows/browserless-restricted.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browserless-restricted-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy-and-smoke:
+    if: github.repository == 'inettom/hassio-addons'
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - name: Check out this revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test launcher and permission policy
+        run: |
+          node --test browserless_chrome/tests/entrypoint.test.mjs
+          python3 browserless_chrome/tests/check_policy.py
+          node --check browserless_chrome/tests/smoke.mjs
+          sh -n browserless_chrome/tests/smoke.sh
+      - name: Build and exercise browser offline
+        run: sh browserless_chrome/tests/smoke.sh
